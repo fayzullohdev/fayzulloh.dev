@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fayzulloh Abdullayev | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2=family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #1a1f26;
+        }
+
+        .gray-card-glow:hover {
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+            border-color: #64748b;
+        }
+        
+        .lang-select {
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23a1a1aa' viewBox='0 0 16 16'><path fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 0.5rem center;
+            padding-right: 1.5rem;
+        }
+
+        .mobile-menu {
+            transition: all 0.3s ease-in-out;
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .mobile-menu.open {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+
+<body class="text-slate-300 antialiased selection:bg-zinc-600 selection:text-white">
+
+    <nav class="fixed top-0 left-0 w-full z-50 bg-[#1a1f26]/90 backdrop-blur-md border-b border-zinc-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between relative z-50 bg-[#1a1f26]">
+            <a href="#" class="text-xl font-bold text-slate-100 tracking-wider">FAYZULLOH<span class="text-zinc-400">.DEV</span></a>
+            
+            <div class="hidden md:flex space-x-8 text-sm font-medium">
+                <a href="#home" data-i18n="nav-home" class="hover:text-white transition-colors">Asosiy</a>
+                <a href="#about" data-i18n="nav-about" class="hover:text-white transition-colors">Men haqimda</a>
+                <a href="#skills" data-i18n="nav-skills" class="hover:text-white transition-colors">Ko'nikmalar</a>
+                <a href="#projects" data-i18n="nav-projects" class="hover:text-white transition-colors">Loyihalar</a>
+                <a href="#contact" data-i18n="nav-contact" class="hover:text-white transition-colors">Aloqa</a>
+            </div>
+            
+            <div class="hidden md:flex items-center space-x-3">
+                <select id="langSelector" class="lang-select bg-zinc-800 text-zinc-300 text-xs font-semibold px-2 py-2 rounded-lg border border-zinc-700 focus:outline-none focus:border-zinc-500 cursor-pointer appearance-none">
+                    <option value="uz">UZ</option>
+                    <option value="ru">RU</option>
+                    <option value="en">EN</option>
+                </select>
+                <a href="#contact" data-i18n="nav-btn" class="bg-zinc-700 hover:bg-zinc-600 text-white border border-zinc-600 px-4 py-2 rounded-lg text-sm font-medium transition-all shadow-md">Bog'lanish</a>
+            </div>
+
+            <div class="flex items-center space-x-3 md:hidden">
+                <select id="mobileLangSelector" class="lang-select bg-zinc-800 text-zinc-300 text-xs font-semibold px-2 py-2 rounded-lg border border-zinc-700 focus:outline-none focus:border-zinc-500 cursor-pointer appearance-none">
+                    <option value="uz">UZ</option>
+                    <option value="ru">RU</option>
+                    <option value="en">EN</option>
+                </select>
+
+                <button id="burgerBtn" class="text-zinc-400 hover:text-white focus:outline-none p-1 text-xl">
+                    <i class="fa-solid fa-bars" id="burgerIcon"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="mobile-menu absolute top-16 left-0 w-full bg-[#1a1f26] border-b border-zinc-800 px-4 py-6 md:hidden flex flex-col space-y-4 shadow-xl z-40">
+            <a href="#home" data-i18n="nav-home" class="mobile-link text-base font-medium hover:text-white py-2 border-b border-zinc-800/50 transition-colors">Asosiy</a>
+            <a href="#about" data-i18n="nav-about" class="mobile-link text-base font-medium hover:text-white py-2 border-b border-zinc-800/50 transition-colors">Men haqimda</a>
+            <a href="#skills" data-i18n="nav-skills" class="mobile-link text-base font-medium hover:text-white py-2 border-b border-zinc-800/50 transition-colors">Ko'nikmalar</a>
+            <a href="#projects" data-i18n="nav-projects" class="mobile-link text-base font-medium hover:text-white py-2 border-b border-zinc-800/50 transition-colors">Loyihalar</a>
+            <a href="#contact" data-i18n="nav-contact" class="mobile-link text-base font-medium hover:text-white py-2 pb-4 transition-colors">Aloqa</a>
+            <a href="#contact" data-i18n="nav-btn" class="mobile-link bg-zinc-700 hover:bg-zinc-600 text-white border border-zinc-600 px-4 py-3 rounded-xl text-center text-sm font-semibold transition-all shadow-md block">Bog'lanish</a>
+        </div>
+    </nav>
+
+    <section id="home" class="min-h-screen flex items-center justify-center pt-24 pb-12 relative overflow-hidden bg-gradient-to-b from-[#202630] to-[#1a1f26]">
+        <div class="max-w-4xl mx-auto text-center px-4 z-10">
+            <span data-i18n="hero-badge" class="text-zinc-400 font-semibold tracking-widest text-xs uppercase bg-zinc-800 px-3 py-1 rounded-md border border-zinc-700">Fullstack dasturchi</span>
+            <h1 class="text-4xl sm:text-6xl font-extrabold text-slate-100 mt-6 tracking-tight leading-tight">
+                <span data-i18n="hero-title-welcome">Salom, Men</span> <span class="text-zinc-400">Fayzulloh</span>
+            </h1>
+            <p data-i18n="hero-desc" class="text-base sm:text-xl text-slate-400 mt-6 max-w-2xl mx-auto leading-relaxed">
+                4 yillik tajribaga ega Fullstack dasturchiman. Mukammal veb-saytlar, yuqori yuklamalarga chidamli API va ma'lumotlar bazalari bilan ishlayman.
+            </p>
+            <div class="mt-10 flex flex-col sm:flex-row justify-center gap-4 px-4 sm:px-0">
+                <a href="#projects" data-i18n="hero-btn-projects" class="bg-zinc-200 hover:bg-white text-zinc-900 px-6 py-3 rounded-xl font-semibold transition-all text-center shadow-lg">Loyihalarimni ko'rish</a>
+                <a href="#contact" data-i18n="hero-btn-contact" class="bg-zinc-800 hover:bg-zinc-700 text-slate-200 border border-zinc-700 px-6 py-3 rounded-xl font-medium transition-all text-center">Aloqaga chiqish</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-20 sm:py-24 border-t border-zinc-800 bg-[#161a20]">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+                <div class="md:col-span-5 relative group w-full max-w-sm mx-auto md:max-w-none">
+                    <div class="relative bg-zinc-900 border border-zinc-800 p-6 sm:p-8 rounded-2xl text-center shadow-xl">
+                        <div class="w-24 h-24 bg-zinc-800 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-zinc-700">
+                            <i class="fa-solid fa-code text-3xl text-zinc-300"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-200">Fayzulloh Abdullayev</h3>
+                        <p data-i18n="about-card-role" class="text-sm text-zinc-500 mt-1">Fullstack Web Developer</p>
+                        <div class="mt-6 pt-6 border-t border-zinc-800 flex justify-around">
+                            <div>
+                                <span class="block text-2xl font-bold text-slate-200">4+</span>
+                                <span data-i18n="about-stat-exp" class="text-xs text-zinc-500">Yillik Tajriba</span>
+                            </div>
+                            <div>
+                                <span class="block text-2xl font-bold text-slate-200">10+</span>
+                                <span data-i18n="about-stat-proj" class="text-xs text-zinc-500">Yopilgan Loyihalar</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:col-span-7 space-y-6 text-center md:text-left">
+                    <h2 data-i18n="about-title" class="text-3xl font-bold text-slate-100">Men haqimda</h2>
+                    <p data-i18n="about-p1" class="text-slate-400 leading-relaxed text-sm sm:text-base">
+                        Dasturlash olamiga qadam qo‘yganimga 4 yil bo‘ldi. Bu vaqt ichida ham frontend, ham backend yo'nalishlarida ko'plab loyihalarni muvaffaqiyatli yakunladim. Men uchun dasturlash shunchaki kod yozish emas, balki murakkab muammolarga eng optimal va chiroyli yechim topish san'atidir.
+                    </p>
+                    <p data-i18n="about-p2" class="text-slate-400 leading-relaxed text-sm sm:text-base">
+                        Loyiha arxitekturasini to'g'ri qurish, foydalanuvchiga qulay interfeyslar yaratish va xavfsiz API tizimlarini shakllantirish mening asosiy ustuvorliklarim hisoblanadi.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-20 sm:py-24 border-t border-zinc-800">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 data-i18n="skills-title" class="text-3xl font-bold text-slate-100">Texnologiyalar</h2>
+                <p data-i18n="skills-desc" class="text-zinc-400 mt-2 text-sm sm:text-base">Loyihalarimda quyidagi zamonaviy texnologiyalar stackidan foydalanaman</p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                <div class="bg-zinc-900/40 border border-zinc-800 p-4 rounded-xl flex items-center space-x-3">
+                    <i class="fa-brands fa-html5 text-zinc-400 text-xl"></i>
+                    <span class="font-medium text-slate-300 text-sm">HTML5</span>
+                </div>
+                <div class="bg-zinc-900/40 border border-zinc-800 p-4 rounded-xl flex items-center space-x-3">
+                    <i class="fa-brands fa-css3-alt text-zinc-400 text-xl"></i>
+                    <span class="font-medium text-slate-300 text-sm">CSS3</span>
+                </div>
+                <div class="bg-zinc-900/40 border border-zinc-800 p-4 rounded-xl flex items-center space-x-3">
+                    <i class="fa-brands fa-js text-zinc-400 text-xl"></i>
+                    <span class="font-medium text-slate-300 text-sm">JavaScript</span>
+                </div>
+                <div class="bg-zinc-900/40 border border-zinc-800 p-4 rounded-xl flex items-center space-x-3">
+                    <i class="fa-brands fa-react text-zinc-400 text-xl"></i>
+                    <span class="font-medium text-slate-300 text-sm">React</span>
+                </div>
+                <div class="bg-zinc-900/40 border border-zinc-800 p-4 rounded-xl flex items-center space-x-3">
+                    <i class="fa-solid fa-wind text-zinc-400 text-xl"></i>
+                    <span class="font-medium text-slate-300 text-sm">Tailwind CSS</span>
+                </div>
+                <div class="bg-zinc-900/40 border border-zinc-800 p-4 rounded-xl flex items-center space-x-3">
+                    <i class="fa-brands fa-python text-zinc-400 text-xl"></i>
+                    <span class="font-medium text-slate-300 text-sm">Python</span>
+                </div>
+                <div class="bg-zinc-900/40 border border-zinc-800 p-4 rounded-xl flex items-center space-x-3">
+                    <i class="fa-solid fa-bolt text-zinc-400 text-xl"></i>
+                    <span class="font-medium text-slate-300 text-sm">FastAPI</span>
+                </div>
+                <div class="bg-zinc-900/40 border border-zinc-800 p-4 rounded-xl flex items-center space-x-3">
+                    <i class="fa-brands fa-node-js text-zinc-400 text-xl"></i>
+                    <span class="font-medium text-slate-300 text-sm">Node.js</span>
+                </div>
+                <div class="bg-zinc-900/40 border border-zinc-800 p-4 rounded-xl flex items-center space-x-3">
+                    <i class="fa-solid fa-database text-zinc-400 text-xl"></i>
+                    <span class="font-medium text-slate-300 text-sm">PostgreSQL</span>
+                </div>
+                <div class="bg-zinc-900/40 border border-zinc-800 p-4 rounded-xl flex items-center space-x-3">
+                    <i class="fa-solid fa-database text-zinc-400 text-xl"></i>
+                    <span class="font-medium text-slate-300 text-sm">MySQL</span>
+                </div>
+                <div class="bg-zinc-900/40 border border-zinc-800 p-4 rounded-xl flex items-center space-x-3">
+                    <i class="fa-solid fa-database text-zinc-400 text-xl"></i>
+                    <span class="font-medium text-slate-300 text-sm">SQLite3</span>
+                </div>
+                <div class="bg-zinc-900/40 border border-zinc-800 p-4 rounded-xl flex items-center space-x-3">
+                    <i class="fa-brands fa-github text-zinc-400 text-xl"></i>
+                    <span class="font-medium text-slate-300 text-sm">Git & GitHub</span>
+                </div>
+            </div>
+            <div class="mt-4 flex justify-center px-4 text-center">
+                <div class="bg-zinc-900/40 border border-zinc-800 p-4 rounded-xl flex items-center space-x-3 inline-flex">
+                    <i class="fa-solid fa-layer-group text-zinc-400 text-xl"></i>
+                    <span class="font-medium text-slate-300 text-sm">OpenAPI Specification</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-20 sm:py-24 border-t border-zinc-800 bg-[#161a20]">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 data-i18n="projects-title" class="text-3xl font-bold text-slate-100">Loyihalar</h2>
+                <p data-i18n="projects-desc" class="text-zinc-400 mt-2">Yaratgan asosiy loyihalarim ro'yxati</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-zinc-800/40 border border-zinc-700/60 rounded-2xl p-6 transition-all duration-300 shadow-sm hover:shadow-md hover:border-zinc-500 flex flex-col justify-between min-h-[280px]">
+                    <div>
+                        <div class="w-12 h-12 bg-zinc-700/50 rounded-xl flex items-center justify-center mb-4 border border-zinc-600 shadow-inner">
+                            <i class="fa-solid fa-music text-xl text-zinc-300"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-zinc-100">moribeats</h3>
+                        <p data-i18n="proj1-desc" class="text-sm text-zinc-400 mt-2 leading-relaxed">
+                            Musiqa va bitlar platformasi. Foydalanuvchilar treklar tinglashi va mualliflik ishlarini kuzatib borishi mumkin bo'lgan mukammal loyiha. Intuitiv interfeys, tezkor qidiruv va foydalanuvchi profillari orqali kreativ hamkorlikni qo‘llab-quvvatlaydi.
+                        </p>
+                    </div>
+                    <div class="mt-6 flex flex-wrap gap-2">
+                        <span class="text-[10px] bg-zinc-700 text-zinc-300 px-2 py-1 rounded font-medium border border-zinc-600/40">React</span>
+                        <span class="text-[10px] bg-zinc-700 text-zinc-300 px-2 py-1 rounded font-medium border border-zinc-600/40">Node.js</span>
+                    </div>
+                </div>
+
+                <div class="bg-zinc-800/40 border border-zinc-700/60 rounded-2xl p-6 transition-all duration-300 shadow-sm hover:shadow-md hover:border-zinc-500 flex flex-col justify-between min-h-[280px]">
+                    <div>
+                        <div class="w-12 h-12 bg-zinc-700/50 rounded-xl flex items-center justify-center mb-4 border border-zinc-600 shadow-inner">
+                            <i class="fa-solid fa-paper-plane text-xl text-zinc-300"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-zinc-100">deko-gram</h3>
+                        <p data-i18n="proj2-desc" class="text-sm text-zinc-400 mt-2 leading-relaxed">
+                            Instagram ekotizimi yoki API servislar bilan integratsiya qilingan maxsus ijtimoiy va funksional veb-ilova. Postlar, izohlar va akkauntlarni boshqarish imkoniyatlari bilan hamkorlikni sezilarli darajada oshiradi.
+                        </p>
+                    </div>
+                    <div class="mt-6 flex flex-wrap gap-2">
+                        <span class="text-[10px] bg-zinc-700 text-zinc-300 px-2 py-1 rounded font-medium border border-zinc-600/40">FastAPI</span>
+                        <span class="text-[10px] bg-zinc-700 text-zinc-300 px-2 py-1 rounded font-medium border border-zinc-600/40">PostgreSQL</span>
+                    </div>
+                </div>
+
+                <div class="bg-zinc-800/40 border border-zinc-700/60 rounded-2xl p-6 transition-all duration-300 shadow-sm hover:shadow-md hover:border-zinc-500 flex flex-col justify-between min-h-[280px]">
+                    <div>
+                        <div class="w-12 h-12 bg-zinc-700/50 rounded-xl flex items-center justify-center mb-4 border border-zinc-600 shadow-inner">
+                            <i class="fa-solid fa-gamepad text-xl text-zinc-300"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-zinc-100">deko-gaming</h3>
+                        <p data-i18n="proj3-desc" class="text-sm text-zinc-400 mt-2 leading-relaxed">
+                            Geymerlar va o'yin serverlari statistikasi hamda hamjamiyat boshqaruvi uchun mo'ljallangan zamonaviy portal. Real vaqt rejimidagi analitika, hodisalar va turnirlarni boshqarish uchun qulay panel taqdim etadi.
+                        </p>
+                    </div>
+                    <div class="mt-6 flex flex-wrap gap-2">
+                        <span class="text-[10px] bg-zinc-700 text-zinc-300 px-2 py-1 rounded font-medium border border-zinc-600/40">Python</span>
+                        <span class="text-[10px] bg-zinc-700 text-zinc-300 px-2 py-1 rounded font-medium border border-zinc-600/40">Tailwind</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 border-t border-zinc-800">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 data-i18n="contact-title" class="text-3xl font-bold text-slate-100">Men bilan bog'lanish</h2>
+            <p data-i18n="contact-desc" class="text-zinc-400 mt-2 mb-12 text-sm sm:text-base">Yangi loyihalar yoki takliflar uchun aloqa tarmoqlarim</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto px-4 sm:px-0">
+                <a href="https://t.me/a711uz" target="_blank" class="flex items-center justify-center space-x-3 bg-zinc-900/60 hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-700 p-4 rounded-xl transition-all shadow-sm">
+                    <i class="fa-brands fa-telegram text-2xl text-zinc-400"></i>
+                    <div class="text-left">
+                        <span class="block text-xs text-zinc-500">Telegram</span>
+                        <span class="text-sm font-semibold text-slate-200">@a711uz</span>
+                    </div>
+                </a>
+
+                <a href="https://github.com/fayzullohdev" target="_blank" class="flex items-center justify-center space-x-3 bg-zinc-900/60 hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-700 p-4 rounded-xl transition-all shadow-sm">
+                    <i class="fa-brands fa-github text-2xl text-zinc-400"></i>
+                    <div class="text-left">
+                        <span class="block text-xs text-zinc-500">GitHub</span>
+                        <span class="text-sm font-semibold text-slate-200">fayzullohdev</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="border-t border-zinc-900 py-8 bg-[#161a20]">
+        <div class="max-w-5xl mx-auto px-4 text-center text-sm text-zinc-600">
+            <p>&copy; 2026 Fayzulloh Abdullayev. <span data-i18n="footer-rights">Barcha huquqlar himoyalangan.</span></p>
+        </div>
+    </footer>
+
+    <script>
+        const translations = {
+            uz: {
+                "nav-home": "Asosiy",
+                "nav-about": "Men haqimda",
+                "nav-skills": "Ko'nikmalar",
+                "nav-projects": "Loyihalar",
+                "nav-contact": "Aloqa",
+                "nav-btn": "Bog'lanish",
+                "hero-badge": "Fullstack dasturchi",
+                "hero-title-welcome": "Salom, Men",
+                "hero-desc": "4 yillik tajribaga ega Fullstack dasturchiman. Mukammal veb-saytlar, yuqori yuklamalarga chidamli API va ma'lumotlar bazalari bilan ishlayman.",
+                "hero-btn-projects": "Loyihalarimni ko'rish",
+                "hero-btn-contact": "Aloqaga chiqish",
+                "about-card-role": "Fullstack Web Developer",
+                "about-stat-exp": "Yillik Tajriba",
+                "about-stat-proj": "Yopilgan Loyihalar",
+                "about-title": "Men haqimda",
+                "about-p1": "Dasturlash olamiga qadam qo‘yganimga 4 yil bo‘ldi. Bu vaqt ichida ham frontend, ham backend yo'nalishlarida ko'plab loyihalarni muvaffaqiyatli yakunladim. Men uchun dasturlash shunchaki kod yozish emas, balki murakkab muammolarga eng optimal va chiroyli yechim topish san'atidir.",
+                "about-p2": "Loyiha arxitekturasini to'g'ri qurish, foydalanuvchiga qulay interfeyslar yaratish va xavfsiz API tizimlarini shakllantirish mening asosiy ustuvorliklarim hisoblanadi.",
+                "skills-title": "Texnologiyalar",
+                "skills-desc": "Loyihalarimda quyidagi zamonaviy texnologiyalar stackidan foydalanaman",
+                "projects-title": "Loyihalar",
+                "projects-desc": "Yaratgan asosiy loyihalarim ro'yxati",
+                "proj1-desc": "Musiqa va bitlar platformasi. Foydalanuvchilar treklar tinglashi va mualliflik ishlarini kuzatib borishi mumkin bo'lgan mukammal loyiha. Intuitiv interfeys, tezkor qidiruv va foydalanuvchi profillari orqali kreativ hamkorlikni qo‘llab-quvvatlaydi.",
+                "proj2-desc": "Instagram ekotizimi yoki API servislar bilan integratsiya qilingan maxsus ijtimoiy va funksional veb-ilova. Postlar, izohlar va akkauntlarni boshqarish imkoniyatlari bilan hamkorlikni sezilarli darajada oshiradi.",
+                "proj3-desc": "Geymerlar va o'yin serverlari statistikasi hamda hamjamiyat boshqaruvi uchun mo'ljallangan zamonaviy portal. Real vaqt rejimidagi analitika, hodisalar va turnirlarni boshqarish uchun qulay panel taqdim etadi.",
+                "contact-title": "Men bilan bog'lanish",
+                "contact-desc": "Yangi loyihalar yoki takliflar uchun aloqa tarmoqlarim",
+                "footer-rights": "Barcha huquqlar himoyalangan."
+            },
+            ru: {
+                "nav-home": "Главная",
+                "nav-about": "Обо мне",
+                "nav-skills": "Навыки",
+                "nav-projects": "Проекты",
+                "nav-contact": "Контакты",
+                "nav-btn": "Связаться",
+                "hero-badge": "Fullstack разработчик",
+                "hero-title-welcome": "Привет, Я",
+                "hero-desc": "Fullstack разработчик с 4-летним опытом. Я создаю отличные веб-сайты, отказоустойчивые API и работаю с базами данных.",
+                "hero-btn-projects": "Посмотреть проекты",
+                "hero-btn-contact": "Связаться со мной",
+                "about-card-role": "Fullstack Web Developer",
+                "about-stat-exp": "Лет Опыта",
+                "about-stat-proj": "Готовых Проектов",
+                "about-title": "Обо мне",
+                "about-p1": "Прошло 4 года с тех пор, как я вошел в мир программирования. За это время я успешно завершил множество проектов как во фронтенде, так и во бэкенде. Для меня программирование — это не просто написание кода, а искусство поиска оптимального решения сложных задач.",
+                "about-p2": "Моими главными приоритетами являются правильное построение архитектуры проекта, создание удобных интерфейсов для пользователей и формирование безопасных систем API.",
+                "skills-title": "Технологии",
+                "skills-desc": "В своих проектах я использую следующий стек современных технологий",
+                "projects-title": "Проекты",
+                "projects-desc": "Список моих основных проектов",
+                "proj1-desc": "Платформа для музыки и битов. Идеальный проект, где пользователи могут слушать треки и следить за авторскими работами. Поддерживает творческое сотрудничество благодаря интуитивному интерфейсу.",
+                "proj2-desc": "Специальное социальное и функциональное веб-приложение, интегрированное с экосистемой Instagram или API-сервисами. Значительно упрощает управление постами, комментариями и аккаунтами.",
+                "proj3-desc": "Современный портал, предназначенный для игровой статистики и управления игровыми серверами. Предоставляет удобную панель для аналитики в реальном времени, управления событиями и турнирами.",
+                "contact-title": "Связаться со мной",
+                "contact-desc": "Мои контакты для новых проектов или предложений",
+                "footer-rights": "Все права защищены."
+            },
+            en: {
+                "nav-home": "Home",
+                "nav-about": "About",
+                "nav-skills": "Skills",
+                "nav-projects": "Projects",
+                "nav-contact": "Contact",
+                "nav-btn": "Contact Me",
+                "hero-badge": "Fullstack Developer",
+                "hero-title-welcome": "Hi, I am",
+                "hero-desc": "Fullstack developer with 4 years of experience. I build perfect websites, high-load resilient APIs, and work with databases.",
+                "hero-btn-projects": "View My Projects",
+                "hero-btn-contact": "Get in Touch",
+                "about-card-role": "Fullstack Web Developer",
+                "about-stat-exp": "Years Experience",
+                "about-stat-proj": "Completed Projects",
+                "about-title": "About Me",
+                "about-p1": "It has been 4 years since I stepped into the world of programming. During this time, I have successfully completed many projects in both frontend and backend development. For me, programming is not just writing code, but the art of finding the most optimal and elegant solution to complex problems.",
+                "about-p2": "Correct project architecture layout, building user-friendly interfaces, and developing secure API systems are my main priorities.",
+                "skills-title": "Technologies",
+                "skills-desc": "I use the following modern technology stack in my projects",
+                "projects-title": "Projects",
+                "projects-desc": "List of my main projects",
+                "proj1-desc": "Music and beats platform. A perfect project where users can listen to tracks and follow copyright works. It supports creative collaboration through an intuitive interface and fast search.",
+                "proj2-desc": "Custom social and functional web application integrated with Instagram ecosystem or API services. Significantly increases cooperation with features to manage posts, comments, and accounts.",
+                "proj3-desc": "A modern portal designed for gamers, game server statistics, and community management. Provides a convenient dashboard for real-time analytics, events, and tournament management.",
+                "contact-title": "Contact Me",
+                "contact-desc": "My communication networks for new projects or proposals",
+                "footer-rights": "All rights reserved."
+            }
+        };
+
+        const langSelector = document.getElementById('langSelector');
+        const mobileLangSelector = document.getElementById('mobileLangSelector');
+        const burgerBtn = document.getElementById('burgerBtn');
+        const burgerIcon = document.getElementById('burgerIcon');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function changeLanguage(lang) {
+            document.documentElement.lang = lang;
+            
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+            
+            localStorage.setItem('selectedLang', lang);
+            langSelector.value = lang;
+            mobileLangSelector.value = lang;
+        }
+
+        function toggleMenu() {
+            const isOpen = mobileMenu.classList.toggle('open');
+            if (isOpen) {
+                burgerIcon.classList.remove('fa-bars');
+                burgerIcon.classList.add('fa-xmark');
+            } else {
+                burgerIcon.classList.remove('fa-xmark');
+                burgerIcon.classList.add('fa-bars');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('selectedLang') || 'uz';
+            changeLanguage(savedLang);
+        });
+
+        langSelector.addEventListener('change', (e) => {
+            changeLanguage(e.target.value);
+        });
+
+        mobileLangSelector.addEventListener('change', (e) => {
+            changeLanguage(e.target.value);
+        });
+
+        burgerBtn.addEventListener('click', toggleMenu);
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (mobileMenu.classList.contains('open')) {
+                    toggleMenu();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
